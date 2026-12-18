@@ -15,7 +15,7 @@
 body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--cyan);opacity:0}body.flash::after{animation:fl .5s steps(5) forwards}@keyframes fl{from{opacity:.55}to{opacity:0}}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-body{margin:0;min-height:100%;background:var(--void);color:var(--text);font:22px/1.35 'VT323',monospace;padding-bottom:120px;image-rendering:pixelated}
+body{margin:0;min-height:100%;overflow-x:hidden;background:var(--void);color:var(--text);font:22px/1.35 'VT323',monospace;padding-bottom:120px;image-rendering:pixelated}
 h1,h2,h3{font-family:'Press Start 2P',monospace;font-weight:400;line-height:1.6;margin:0}
 h1{font-size:clamp(19px,3.8vw,32px)}h2{font-size:clamp(15px,2.4vw,20px);margin-bottom:8px}h3{font-size:12px}
 p{margin:0 0 12px;max-width:62ch}a{color:var(--cyan)}
@@ -67,21 +67,27 @@ p{margin:0 0 12px;max-width:62ch}a{color:var(--cyan)}
 .craft{display:grid;grid-template-columns:auto auto 1fr;gap:24px;align-items:center}
 .grid9{display:grid;grid-template-columns:repeat(3,76px);gap:4px;padding:8px}.grid9 div{height:76px;border:3px solid var(--line);background:var(--void);display:grid;place-items:center;font-size:17px;line-height:1;text-align:center;color:var(--gold)}
 .arrow{font:20px 'Press Start 2P';color:var(--mute)}.out{min-height:84px;padding:14px;border:3px solid var(--gold);color:var(--gold)}
-.chips{margin-top:20px}.file.lit{border-color:var(--cyan);box-shadow:4px 4px 0 var(--cyan)}.res{padding:14px 18px;min-height:64px}.chip{font:inherit;color:var(--text);background:var(--panel);border:3px solid var(--line);padding:2px 12px;margin:0 10px 10px 0;cursor:pointer}.chip[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.chips{margin-top:20px}.file.lit{border-color:var(--cyan);box-shadow:4px 4px 0 var(--cyan)}.file>button>span{min-width:0}.res{padding:14px 18px;min-height:64px}
+.dna{display:block;width:100%;height:auto;margin:64px 0 0;image-rendering:pixelated;background:#0b0d14;box-shadow:0 0 0 3px var(--line)}
+.file{position:relative}.rk{position:absolute;right:28px;bottom:12px;width:20px;height:40px;color:#e8ecff;pointer-events:none;animation:launch 1.6s steps(16) forwards}.rk svg{width:100%;height:100%;display:block}@keyframes launch{to{transform:translateY(-240px);opacity:0}}
+.uplink{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:20px;background:#0b0d14}.uplink .btn{border-color:#e8ecff}
+.sat{width:72px;height:56px;animation:bob 3s steps(4) infinite}.sat svg{width:100%;height:100%;display:block}@keyframes bob{50%{transform:translateY(-6px)}}
+.sig{display:flex;gap:6px}.sig i{width:8px;height:8px;background:#5ef2ff;opacity:0}.sig.tx i{animation:ping 1.2s steps(2) 2}.sig.tx i:nth-child(2){animation-delay:.2s}.sig.tx i:nth-child(3){animation-delay:.4s}@keyframes ping{50%{opacity:1}}.chip{font:inherit;color:var(--text);background:var(--panel);border:3px solid var(--line);padding:2px 12px;margin:0 10px 10px 0;cursor:pointer}.chip[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
 /* hotbar */
 #bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));width:max-content;max-width:100vw}
 .xp{height:10px;background:var(--panel);border:3px solid var(--line);margin-bottom:6px}.xp i{display:block;height:100%;background:var(--green);transition:width .1s steps(3)}
 .hot{display:flex;gap:4px;background:var(--panel);border:3px solid var(--line);padding:4px}
 .hot button{position:relative;width:48px;height:48px;background:var(--void);border:3px solid var(--line);color:var(--mute);padding:8px;cursor:pointer}
 .hot button svg{width:100%;height:100%;fill:currentColor}.hot button.cur{border-color:var(--text);color:var(--cyan)}
-.hot button span{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:var(--panel);border:2px solid var(--line);padding:0 8px;font-size:18px;color:var(--text);white-space:nowrap;display:none}
+.hot button span{position:absolute;bottom:calc(100% + 24px);left:50%;transform:translateX(-50%);background:var(--panel);border:2px solid var(--line);padding:0 8px;font-size:18px;color:var(--text);white-space:nowrap;display:none}
 .hot button:hover span,.hot button:focus-visible span{display:block}
 #ctl{position:fixed;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:60;display:flex;gap:8px}#ctl button{font:inherit;font-size:20px;color:var(--text);background:var(--panel);border:3px solid var(--line);padding:2px 12px;cursor:pointer}
 #toasts{position:fixed;left:16px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:70;display:grid;gap:8px}
 .toast{background:var(--panel);border:3px solid var(--gold);color:var(--gold);padding:6px 14px;animation:pop .3s steps(3)}@keyframes pop{from{transform:translateX(-120%)}}
 footer{padding:80px 0 20px;min-height:45vh;color:var(--mute)}
-@media(max-width:760px){.hero,.sheet,.cols,.craft{grid-template-columns:1fr}.hero h1{min-height:0}#planet{width:256px;height:256px}#ecg{width:160px;height:24px}.hot button{width:38px;height:38px;padding:6px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title{clip-path:none}}
+@media(max-width:760px){body{font-size:20px}.wrap{padding:0 16px}.sec{padding-top:56px}.hero,.sheet,.cols{grid-template-columns:1fr}.hero{padding-top:72px;min-height:0;gap:32px}.hero h1{min-height:6.5em}.hero .who{font-size:22px}#planet{width:256px;height:256px}#ecg{width:160px;height:24px}.dna{margin-top:40px}#ctl{right:8px;gap:6px}#ctl button{font-size:17px;padding:0 8px}.hot button{width:38px;height:38px;padding:6px}#toasts{left:8px;right:8px;justify-items:start}.toast{max-width:100%}.btn{font-size:21px;padding:6px 14px}.file>button{padding:12px 14px}.file .more .in2{padding:0 14px 14px}.file svg{width:32px;height:32px}.slot{font-size:17px}.uplink{padding:16px;gap:16px}}
+@media(hover:none){.hot button span{display:none}.hot button.cur span{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title{clip-path:none}.rk{display:none}}
 </style>
 </head>
 <body>
@@ -120,11 +126,12 @@ footer{padding:80px 0 20px;min-height:45vh;color:var(--mute)}
 </section>
 
 
+<canvas class="dna" width="240" height="20" role="img" aria-label="A pixel DNA helix turning"></canvas>
 <section id="files" class="sec" data-s>
-  <h2 class="title">Initiative files</h2><p class="lead">Open a file to read the story.</p>
+  <h2 class="title">Initiative files</h2><p class="lead">Open a file to read its story and launch it.</p>
   <div class="files">
     <div class="px file" v-for="(f,i) in files" :key="f.n" :class="{open:openFile===i,lit:lit(f)}">
-      <button @click="openFile=openFile===i?-1:i;sfx('pop')" :aria-expanded="openFile===i"><span v-html="ico(f.i)"></span><span><h3>{{ f.n }}</h3><span class="clr">Clearance: {{ f.c }}</span></span></button>
+      <button @click="openFile=openFile===i?-1:i;if(openFile===i)sfx('launch')" :aria-expanded="openFile===i"><span v-html="ico(f.i)"></span><span><h3>{{ f.n }}</h3><span class="clr">Clearance: {{ f.c }}</span></span></button><span class="rk" v-if="openFile===i" :key="'r'+i" v-html="rocket()"></span>
       <div class="more"><div><div class="in2"><p>{{ f.s }}</p><span class="tag" v-for="t in f.t">{{ t }}</span><br><a :href="c.github" target="_blank" rel="noopener">See it on GitHub</a></div></div></div>
     </div>
   </div>
@@ -148,9 +155,10 @@ footer{padding:80px 0 20px;min-height:45vh;color:var(--mute)}
   <div class="px res" aria-live="polite"><template v-if="cur">{{ cur.n }} runs through: <span class="tag" v-for="u in cur.u" :key="u">{{ u }}</span> The matching project files above light up.</template><template v-else>Nothing traced yet.</template></div>
 </section>
 
+<canvas class="dna" width="240" height="20" role="img" aria-label="A pixel DNA helix turning"></canvas>
 <section id="contact" class="sec" data-s>
   <h2 class="title">Comms uplink</h2><p class="lead">Questions, books, builds, collaboration. Write to me.</p>
-  <a class="btn" :href="mail" @click="send">Send a transmission</a>
+  <div class="px uplink"><span class="sat" v-html="sat()"></span><span class="sig" :class="{tx:tx}" aria-hidden="true"><i></i><i></i><i></i></span><a class="btn" :href="mail" @click="send">Send a transmission</a></div>
   <p style="margin-top:20px"><a :href="c.github" target="_blank" rel="noopener">github.com/24f3004979</a></p>
 </section>
 <footer>Built by hand, block by block.</footer>
@@ -169,11 +177,13 @@ const c={email:"24f3004979@ds.study.iitm.ac.in",github:"https://github.com/24f30
 books:[{t:"Book one",hook:"Title and link soon",url:"",col:"#5ef2ff"},{t:"Book two",hook:"Title and link soon",url:"",col:"#ffc83d"},{t:"Book three",hook:"Title and link soon",url:"",col:"#7dff9b"}]};
 const IC={core:[".###.","#...#","#.#.#","#...#",".###."],about:[".###.",".###.","..#..","#####","#...#"],tree:["..#..",".###.","#####","..#..","..#.."],files:["##...","#####","#...#","#...#","#####"],books:["#####","#.#.#","#.#.#","#.#.#","#####"],chest:["#####","#...#","#####","#.#.#","#####"],craft:["#.#.#",".#.#.","#.#.#",".#.#.","#.#.#"],ant:["..#..",".#.#.","#...#","..#..","..#.."],lab:["..#..","..#..",".###.","#.#.#","#####"],forge:["#####",".###.","..#..","..#..",".###."],ctrl:["#####","#...#","#.#.#","#...#","#####"]};
 const ico=k=>'<svg viewBox="0 0 5 5" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">'+IC[k].map((r,y)=>[...r].map((v,x)=>v=="#"?`<rect x="${x}" y="${y}" width="1" height="1"/>`:"").join("")).join("")+"</svg>";
+const sat=()=>{const R=["....#....","...###...","##.###.##","##.###.##","##.###.##","...###...","....#...."];return '<svg viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true">'+R.map((r,y)=>[...r].map((v,x)=>v=="#"?`<rect x="${x}" y="${y}" width="1" height="1" fill="${x<3||x>5?"#5ef2ff":y==0?"#ff4d4d":"#ffc83d"}"/>`:"").join("")).join("")+'</svg>'};
+const rocket=()=>{const R=["..#..",".###.",".###.",".#.#.",".###.","#####","#.#.#"];return '<svg viewBox="0 0 5 10" shape-rendering="crispEdges" aria-hidden="true">'+R.map((r,y)=>[...r].map((v,x)=>v=="#"?`<rect x="${x}" y="${y}" width="1" height="1" fill="${y==0?"#ff4d4d":"currentColor"}"/>`:"").join("")).join("")+'<rect x="1" y="7" width="3" height="1" fill="#ff4d4d"/><rect x="2" y="8" width="1" height="2" fill="#ffc83d"/></svg>'};
 /* Sound: all procedural WebAudio, no files. */
 let ac,master,muted=false;
 const sfx=(k)=>{if(!ac||muted)return;const n=ac.currentTime,t=(f,d,ty,v,at)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n+at);g.gain.exponentialRampToValueAtTime(.0001,n+at+d);o.connect(g).connect(master);o.start(n+at);o.stop(n+at+d)};
  if(k=="tick")t(900,.04,"square",.02,0);if(k=="pop")t(440,.09,"square",.04,0),t(660,.09,"square",.04,.06);if(k=="bad")t(110,.12,"sawtooth",.04,0);if(k=="thud")t(70,.15,"triangle",.1,0);
- if(k=="arp")[523,659,784,1047].forEach((f,i)=>t(f,.12,"square",.035,i*.07));if(k=="chime")t(1319,.4,"sine",.04,0)};
+ if(k=="arp")[523,659,784,1047].forEach((f,i)=>t(f,.12,"square",.035,i*.07));if(k=="chime")t(1319,.4,"sine",.04,0);if(k=="launch"){const o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(70,n);o.frequency.exponentialRampToValueAtTime(420,n+.9);g.gain.setValueAtTime(.04,n);g.gain.exponentialRampToValueAtTime(.0001,n+1);o.connect(g).connect(master);o.start(n);o.stop(n+1)}};
 /* Lofi engine: 72 bpm, swung 8ths, Dm9 G13 Cmaj9 Am9, soft keys, boom-bap drums, vinyl crackle. Scheduled ahead on the audio clock. */
 const lofi=()=>{const bus=ac.createGain(),lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;bus.gain.value=.9;bus.connect(lp).connect(master);
  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
@@ -195,7 +205,7 @@ const initAudio=()=>{try{ac=new(window.AudioContext||window.webkitAudioContext)(
 const {createApp,ref,computed,onMounted}=Vue;
 createApp({setup(){
  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const gate=ref(true),muteRef=ref(false),active=ref("top"),xp=ref(0),toasts=ref([]),typed=ref(""),openFile=ref(-1),trace=ref(""),got=new Set();
+ const gate=ref(true),muteRef=ref(false),active=ref("top"),xp=ref(0),toasts=ref([]),typed=ref(""),openFile=ref(-1),trace=ref(""),tx=ref(false),got=new Set();
  try{muted=localStorage.getItem("mr-mute")==="1";muteRef.value=muted}catch(e){}
  const theme=ref("dark");let readColors=()=>{},redraw=()=>{};
  try{theme.value=localStorage.getItem("mr-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}
@@ -212,14 +222,14 @@ createApp({setup(){
  const cur=computed(()=>stack.find(s=>s.n===trace.value)),lit=f=>!!cur.value&&cur.value.u.includes(f.n);
  const mail="mailto:"+c.email+"?subject="+encodeURIComponent("Hello from your portfolio");
  const toast=(id,text)=>{if(got.has(id))return;got.add(id);const t={id,text};toasts.value.push(t);sfx("arp");setTimeout(()=>{toasts.value=toasts.value.filter(x=>x.id!==id)},4200)};
- const typeIt=()=>{const s="Curious by nature. Relentless by design";if(rm){typed.value=s;return}let i=0;const h=setInterval(()=>{typed.value=s.slice(0,++i);sfx("tick");if(i>=s.length)clearInterval(h)},45)};
+ const typeIt=()=>{const s="I build things that teach and ship.";if(rm){typed.value=s;return}let i=0;const h=setInterval(()=>{typed.value=s.slice(0,++i);sfx("tick");if(i>=s.length)clearInterval(h)},45)};
  const enter=()=>{if(!gate.value)return;gate.value=false;initAudio();sfx("chime");toast("spawn","Spawned in");typeIt()};
  const toggleMute=()=>{muted=!muted;muteRef.value=muted;if(master)master.gain.setTargetAtTime(muted?0:.6,ac.currentTime,.05);try{localStorage.setItem("mr-mute",muted?"1":"0")}catch(e){}};
  let lock=0;const nav=id=>{sfx("pop");active.value=id;lock=Date.now()+1000;document.getElementById(id).scrollIntoView({behavior:rm?"auto":"smooth"})};
  
  
  const traceIt=s=>{trace.value=trace.value===s.n?"":s.n;sfx("pop");if(trace.value)toast("trace","Stack traced")};
- const send=()=>toast("send","Transmission sent");
+ const send=()=>{toast("send","Transmission sent");tx.value=true;setTimeout(()=>tx.value=false,2600)};
  onMounted(()=>{
   addEventListener("keydown",enter);
   const ss=[...document.querySelectorAll("[data-s]")];const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;xp.value=m>0?Math.min(1,scrollY/m):0;if(xp.value>.98)toast("end","Scrolled to the end");if(Date.now()>lock){const a=ss.filter(s=>s.getBoundingClientRect().top<=innerHeight*.3).pop();active.value=a?a.id:"top"}};let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;upd()})},{passive:true});upd();
@@ -239,13 +249,17 @@ createApp({setup(){
     const k=Math.abs(lat)>1.1?[235,245,255]:h>.9?[140,115,80]:h>.15?[60,150,90]:[30,80,170],l=(-X*.45-y*.35+z*.8)/R,s=l>.55?1:l>.2?.78:l>-.1?.55:.35,i=((C+y)*W+C+X)*4;d[i]=k[0]*s;d[i+1]=k[1]*s;d[i+2]=k[2]*s;d[i+3]=255}
    px.putImageData(im,0,0);x.drawImage(pc,0,0);
    x.fillStyle=cy;for(let i=0;i<12;i++){const a=i/12*6.283+t*.4,rx=Math.cos(a)*52,ry=Math.sin(a)*16,X=C+rx*.94+ry*.34,Y=C-rx*.34+ry*.94;if(Math.sin(a)<0&&Math.hypot(X-C,Y-C)<R+2)continue;x.globalAlpha=.45+.55*beat;x.fillRect(X-2|0,Y-2|0,4,4)}
-   x.globalAlpha=.6+.4*beat;x.fillRect(C-3,C-3,6,6);x.globalAlpha=1;x.fillStyle="#0b0d14";x.fillRect(C-1,C-1,2,2);
+   x.globalAlpha=.6+.4*beat;x.fillRect(C-3,C-3,6,6);x.globalAlpha=1;x.fillStyle="#0b0d14";x.fillRect(C-1,C-1,2,2);{const b=t*.35+2,rx=Math.cos(b)*58,ry=Math.sin(b)*20,X=C+rx*.9-ry*.44|0,Y=C+rx*.44+ry*.9|0;if(!(ry<0&&Math.hypot(X-C,Y-C)<R+3)){x.fillStyle="#5ef2ff";x.fillRect(X-5,Y-1,3,2);x.fillRect(X+3,Y-1,3,2);x.fillStyle="#ffc83d";x.fillRect(X-1,Y-1,3,3);x.fillStyle="#ff4d4d";x.fillRect(X,Y-3,1,2)}}
    const b=ev.getBoundingClientRect(),dist=Math.hypot(mx-(b.left+b.width/2),my-(b.top+b.height/2)),amp=.45+.55*Math.max(0,1-dist/450);
    ex.clearRect(0,0,160,24);ex.fillStyle=gr;let py=12;for(let i=0;i<160;i++){const y=Math.round(12-ecg((i+t*40)%80/80)*amp*10);ex.fillRect(i,Math.min(y,py),1,Math.abs(y-py)+1);py=y}};
   let vis=true,last=0;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);draw(0);redraw=()=>{if(rm)draw(0)};
   if(!rm){const f=ts=>{requestAnimationFrame(f);if(!vis||document.hidden||ts-last<33)return;last=ts;draw(ts/1000)};requestAnimationFrame(f)}
+  /* DNA strips: two strands as stepped pixels, rungs every 6px, depth shown by dimming the back strand */
+  const dn=[...document.querySelectorAll(".dna")].map(cv=>{cv.width=innerWidth<761?120:240;return{cv,g:cv.getContext("2d"),v:false}});dn.forEach(d=>new IntersectionObserver(e=>d.v=e[0].isIntersecting).observe(d.cv));
+  const dna=t=>dn.forEach(d=>{if(!d.v&&t)return;const g=d.g,W=d.cv.width,H=20;g.clearRect(0,0,W,H);for(let X=0;X<W;X++){const p=X*.11+t*1.4,s=Math.sin(p),y1=H/2+s*7|0,y2=H/2-s*7|0,f=Math.cos(p)>0;if(X%6==0){g.globalAlpha=.35+.3*Math.abs(Math.cos(p));g.fillStyle="#7dff9b";g.fillRect(X,Math.min(y1,y2),1,Math.abs(y1-y2)+1)}g.globalAlpha=f?1:.45;g.fillStyle="#5ef2ff";g.fillRect(X,y1,2,2);g.globalAlpha=f?.45:1;g.fillStyle="#ff4d4d";g.fillRect(X,y2,2,2)}g.globalAlpha=1});
+  dna(0);if(!rm){let l2=0;const f2=ts=>{requestAnimationFrame(f2);if(document.hidden||ts-l2<40)return;l2=ts;dna(ts/1000)};requestAnimationFrame(f2)}
  });
- return{c,gate,muted:muteRef,theme,active,xp,toasts,typed,openFile,trace,cur,secs,stats,files,stack,mail,enter,toggleMute,toggleTheme,nav,traceIt,lit,send,sfx,ico}
+ return{c,gate,muted:muteRef,theme,active,xp,toasts,typed,openFile,trace,cur,secs,stats,files,stack,mail,enter,toggleMute,toggleTheme,nav,traceIt,lit,send,sfx,ico,sat,rocket,tx}
 }}).mount("#app");
 </script>
 </body>
