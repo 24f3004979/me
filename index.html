@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Madhav Rimal | Founder of Ganitagya</title>
+<meta name="claude:search" content="Personal portfolio of Madhav Rimal, founder and sole core engineer of Ganitagya, a math-learning platform. A pixel-art space station with a voxel planet, a Minecraft-style hotbar, project dossiers, a skill tree, books and a trading post. Resembles a retro game HUD or indie game site.">
+<meta name="description" content="Madhav Rimal builds adaptive learning software, ML tools and books. Founder and only core engineer of Ganitagya.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Type pairing: Press Start 2P for headings only (chunky, game-cartridge), VT323 for body (pixel but readable at 22px). */
+:root{--void:#0b0d14;--panel:#141826;--line:#2a3150;--cyan:#5ef2ff;--red:#ff4d4d;--gold:#ffc83d;--green:#7dff9b;--text:#e8ecff;--mute:#9aa2c7;--star:#e8ecff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--void:#eaf1ff;--panel:#fff;--line:#232a4a;--cyan:#0a7f98;--red:#c62828;--gold:#7a5600;--green:#1c7a3c;--text:#141826;--mute:#454d6d;--star:#141826;color-scheme:light}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;background:var(--cyan);opacity:0}body.flash::after{animation:fl .5s steps(5) forwards}@keyframes fl{from{opacity:.55}to{opacity:0}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;min-height:100%;background:var(--void);color:var(--text);font:22px/1.35 'VT323',monospace;padding-bottom:120px;image-rendering:pixelated}
+h1,h2,h3{font-family:'Press Start 2P',monospace;font-weight:400;line-height:1.6;margin:0}
+h1{font-size:clamp(19px,3.8vw,32px)}h2{font-size:clamp(15px,2.4vw,20px);margin-bottom:8px}h3{font-size:12px}
+p{margin:0 0 12px;max-width:62ch}a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.sec{padding:88px 0 8px}.lead{color:var(--mute);margin-bottom:28px}
+.px{background:var(--panel);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.btn{display:inline-block;font:inherit;font-size:24px;color:var(--void);background:var(--cyan);border:3px solid var(--text);box-shadow:4px 4px 0 var(--line);padding:6px 18px;cursor:pointer;text-decoration:none;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+.btn.ghost{background:transparent;color:var(--text)}.btn[aria-disabled=true]{opacity:.55;cursor:default}
+.title{clip-path:inset(0 100% 0 0)}.in .title{animation:wipe .7s steps(14) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+/* gate */
+#gate{--green:#7dff9b;--gold:#ffc83d;--mute:#9aa2c7;color:#e8ecff;position:fixed;inset:0;z-index:100;background:#0b0d14;display:grid;place-content:center;gap:10px;padding:24px;cursor:pointer;text-align:left}
+#gate p{margin:0;color:var(--green)}#gate .go{color:var(--gold);font-size:26px;margin-top:20px;animation:blink 1s steps(2) infinite}
+#gate p.l{opacity:0;animation:show .01s forwards}
+@keyframes blink{50%{opacity:0}}@keyframes show{to{opacity:1}}
+/* hero */
+.hero{min-height:92vh;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:40px}
+.hero h1{min-height:7.5em}.hero .who{color:var(--mute);font-size:26px;margin:14px 0 24px}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+#planet{width:384px;height:384px;max-width:100%;image-rendering:pixelated;justify-self:center;background:#0b0d14;box-shadow:0 0 0 3px var(--line),7px 7px 0 3px var(--line)}
+#ecg{width:320px;height:48px;image-rendering:pixelated;margin-top:28px;display:block;background:#0b0d14;box-shadow:0 0 0 3px var(--line)}
+.vit{color:var(--green);font-size:20px}
+/* about */
+.sheet{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}.sheet>div{padding:20px}
+.stat{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.hearts{color:var(--red);letter-spacing:3px}.hearts i{color:var(--line);font-style:normal}
+/* tree */
+.tree{padding:16px;margin:20px 0}.tree svg{width:100%;height:auto;display:block}
+.tree g{cursor:pointer}.tree rect{fill:var(--void);stroke:var(--line);stroke-width:2}.tree text{fill:var(--mute);font:13px 'VT323',monospace;text-anchor:middle}
+.tree g.on rect{fill:var(--panel);stroke:var(--cyan)}.tree g.on text{fill:var(--cyan)}.tree g.open:not(.on) rect{stroke:var(--gold)}
+.tree line{stroke:var(--line);stroke-width:2}.tree line.on{stroke:var(--cyan)}
+/* files */
+.files{display:grid;gap:20px}
+.file>button{all:unset;display:flex;gap:16px;align-items:center;width:100%;padding:16px 20px;cursor:pointer;box-sizing:border-box}
+.file>button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.file svg{width:40px;height:40px;color:var(--cyan);flex:none}.file .clr{color:var(--gold);font-size:20px}
+.file .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s steps(4)}.file.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}.more .in2{padding:0 20px 18px}
+.tag{display:inline-block;border:2px solid var(--line);padding:0 8px;margin:0 8px 8px 0;font-size:19px;color:var(--green)}
+/* books + post */
+.shelf{display:flex;gap:18px;align-items:flex-end;padding:20px 20px 0;border-bottom:12px solid var(--line);min-height:240px;flex-wrap:wrap}
+.book{width:120px;height:190px;border:3px solid var(--text);padding:10px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s steps(3);color:var(--void)}
+.book:hover,.book:focus-visible{transform:translateY(-18px)}.book b{font:10px/1.6 'Press Start 2P',monospace}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.slot{aspect-ratio:1;border:3px solid var(--line);background:var(--void);display:grid;place-items:center;text-align:center;padding:6px;font-size:19px;color:var(--mute)}
+.post{padding:20px}.post ol{padding-left:22px;margin:10px 0 18px}
+/* craft */
+.craft{display:grid;grid-template-columns:auto auto 1fr;gap:24px;align-items:center}
+.grid9{display:grid;grid-template-columns:repeat(3,76px);gap:4px;padding:8px}.grid9 div{height:76px;border:3px solid var(--line);background:var(--void);display:grid;place-items:center;font-size:17px;line-height:1;text-align:center;color:var(--gold)}
+.arrow{font:20px 'Press Start 2P';color:var(--mute)}.out{min-height:84px;padding:14px;border:3px solid var(--gold);color:var(--gold)}
+.chips{margin-top:20px}.file.lit{border-color:var(--cyan);box-shadow:4px 4px 0 var(--cyan)}.res{padding:14px 18px;min-height:64px}.chip{font:inherit;color:var(--text);background:var(--panel);border:3px solid var(--line);padding:2px 12px;margin:0 10px 10px 0;cursor:pointer}.chip[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+/* hotbar */
+#bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;padding:0 8px calc(8px + env(safe-area-inset-bottom,0px));width:max-content;max-width:100vw}
+.xp{height:10px;background:var(--panel);border:3px solid var(--line);margin-bottom:6px}.xp i{display:block;height:100%;background:var(--green);transition:width .1s steps(3)}
+.hot{display:flex;gap:4px;background:var(--panel);border:3px solid var(--line);padding:4px}
+.hot button{position:relative;width:48px;height:48px;background:var(--void);border:3px solid var(--line);color:var(--mute);padding:8px;cursor:pointer}
+.hot button svg{width:100%;height:100%;fill:currentColor}.hot button.cur{border-color:var(--text);color:var(--cyan)}
+.hot button span{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:var(--panel);border:2px solid var(--line);padding:0 8px;font-size:18px;color:var(--text);white-space:nowrap;display:none}
+.hot button:hover span,.hot button:focus-visible span{display:block}
+#ctl{position:fixed;right:16px;top:calc(12px + env(safe-area-inset-top,0px));z-index:60;display:flex;gap:8px}#ctl button{font:inherit;font-size:20px;color:var(--text);background:var(--panel);border:3px solid var(--line);padding:2px 12px;cursor:pointer}
+#toasts{position:fixed;left:16px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:70;display:grid;gap:8px}
+.toast{background:var(--panel);border:3px solid var(--gold);color:var(--gold);padding:6px 14px;animation:pop .3s steps(3)}@keyframes pop{from{transform:translateX(-120%)}}
+footer{padding:80px 0 20px;min-height:45vh;color:var(--mute)}
+@media(max-width:760px){.hero,.sheet,.cols,.craft{grid-template-columns:1fr}.hero h1{min-height:0}#planet{width:256px;height:256px}#ecg{width:160px;height:24px}.hot button{width:38px;height:38px;padding:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.title{clip-path:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="gate" v-if="gate" @click="enter" role="button" tabindex="0" aria-label="Enter the site">
+  <p class="l" style="animation-delay:.2s">core ........ ignited</p>
+  <p class="l" style="animation-delay:.7s">orbit ....... stable</p>
+  <p class="l" style="animation-delay:1.2s">pulse ....... 72 bpm</p>
+  <p class="l" style="animation-delay:1.7s">operator ... madhav rimal</p>
+  <p class="go">Press any key or tap to enter</p>
+  <p style="color:var(--mute)">Sound is on after you enter. Mute any time, top right.</p>
+</div>
+
+<div id="ctl"><button @click="toggleTheme" :aria-pressed="theme==='light'">{{ theme==='light' ? 'Lights off' : 'Lights on' }}</button><button @click="toggleMute" :aria-pressed="muted">{{ muted ? 'Sound off' : 'Sound on' }}</button></div>
+<div id="toasts" aria-live="polite"><div class="toast" v-for="t in toasts" :key="t.id">Achievement: {{ t.text }}</div></div>
+
+<main class="wrap">
+<section id="top" class="hero in" data-s>
+  <div>
+    <h1>{{ typed }}<span aria-hidden="true">_</span></h1>
+    <p class="who">Madhav Rimal. Founder and only core engineer of Ganitagya. Self-taught, studying data science at IIT Madras, and I write books.</p>
+    <div class="cta"><button class="btn" @click="nav('files')">See what I build</button><button class="btn ghost" @click="nav('post')">Hire me or buy</button></div>
+    <canvas id="ecg" width="160" height="24" aria-hidden="true"></canvas>
+    <div class="vit">Vitals follow your cursor. Move closer.</div>
+  </div>
+  <canvas id="planet" width="128" height="128" role="img" aria-label="A pixel planet turning under a ring of glowing blocks"></canvas>
+</section>
+
+<section id="about" class="sec" data-s>
+  <h2 class="title">Player profile</h2><p class="lead">Short version, first person.</p>
+  <div class="sheet">
+    <div class="px"><p>I learned to build by building. Ganitagya came from wanting math to feel like a game you can actually progress in, so I wrote the whole thing myself, from the learner model to the deploy.</p>
+    <p>I’m a student in IIT Madras’s data science programme. I keep a public lab of experiments, I write books, and I turn what I build into things people can use or buy.</p></div>
+    <div class="px"><div v-for="s in stats" class="stat"><span>{{ s[0] }}</span><span class="hearts" :aria-label="s[1]+' of 5'"><template v-for="n in 5">{{ n<=s[1] ? '♥' : '' }}<i v-if="n>s[1]">♥</i></template></span></div></div>
+  </div>
+</section>
+
+
+<section id="files" class="sec" data-s>
+  <h2 class="title">Initiative files</h2><p class="lead">Open a file to read the story.</p>
+  <div class="files">
+    <div class="px file" v-for="(f,i) in files" :key="f.n" :class="{open:openFile===i,lit:lit(f)}">
+      <button @click="openFile=openFile===i?-1:i;sfx('pop')" :aria-expanded="openFile===i"><span v-html="ico(f.i)"></span><span><h3>{{ f.n }}</h3><span class="clr">Clearance: {{ f.c }}</span></span></button>
+      <div class="more"><div><div class="in2"><p>{{ f.s }}</p><span class="tag" v-for="t in f.t">{{ t }}</span><br><a :href="c.github" target="_blank" rel="noopener">See it on GitHub</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="post" class="sec" data-s>
+  <h2 class="title">The trading post</h2><p class="lead">I sell what I build and I build for businesses. Both doors are open.</p>
+  <div class="cols">
+    <div><div class="slots"><div class="slot" v-for="s in 3" :key="s">Next drop</div></div><p style="margin-top:16px;color:var(--mute)">Products I make and sell appear in these slots. Ask what’s coming.</p></div>
+    <div class="px post"><h3>Work with me</h3>
+      <p>Need a product, a learning platform or an ML tool built properly? I build it end to end.</p>
+      <ol><li>Discover: we agree what to build and why.</li><li>Build: you see progress every week.</li><li>Ship: it goes live and works.</li><li>Support: I stay on it after launch.</li></ol>
+      <a class="btn" :href="mail" @click="sfx('pop')">Start a project</a></div>
+  </div>
+</section>
+
+<section id="stack" class="sec" data-s>
+  <h2 class="title">Stack tracer</h2><p class="lead">Pick a tool and I’ll trace the projects that use it.</p>
+  <div class="chips" style="margin:0 0 12px"><button class="chip" v-for="s in stack" :key="s.n" :aria-pressed="trace===s.n" @click="traceIt(s)">{{ s.n }}</button></div>
+  <div class="px res" aria-live="polite"><template v-if="cur">{{ cur.n }} runs through: <span class="tag" v-for="u in cur.u" :key="u">{{ u }}</span> The matching project files above light up.</template><template v-else>Nothing traced yet.</template></div>
+</section>
+
+<section id="contact" class="sec" data-s>
+  <h2 class="title">Comms uplink</h2><p class="lead">Questions, books, builds, collaboration. Write to me.</p>
+  <a class="btn" :href="mail" @click="send">Send a transmission</a>
+  <p style="margin-top:20px"><a :href="c.github" target="_blank" rel="noopener">github.com/24f3004979</a></p>
+</section>
+<footer>Built by hand, block by block.</footer>
+</main>
+
+<nav id="bar" aria-label="Sections">
+  <div class="xp" role="progressbar" aria-label="Scroll progress" :aria-valuenow="Math.round(xp*100)"><i :style="{width:xp*100+'%'}"></i></div>
+  <div class="hot"><button v-for="s in secs" :key="s.id" :class="{cur:active===s.id}" :aria-label="s.n" :aria-current="active===s.id" @click="nav(s.id)" @mouseenter="sfx('tick')"><span>{{ s.n }}</span><span style="all:unset" v-html="ico(s.i)"></span></button></div>
+</nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script>
+/* All editable copy lives here. Empty urls show a "soon" state. */
+const c={email:"24f3004979@ds.study.iitm.ac.in",github:"https://github.com/24f3004979",ganitagya:{url:""},
+books:[{t:"Book one",hook:"Title and link soon",url:"",col:"#5ef2ff"},{t:"Book two",hook:"Title and link soon",url:"",col:"#ffc83d"},{t:"Book three",hook:"Title and link soon",url:"",col:"#7dff9b"}]};
+const IC={core:[".###.","#...#","#.#.#","#...#",".###."],about:[".###.",".###.","..#..","#####","#...#"],tree:["..#..",".###.","#####","..#..","..#.."],files:["##...","#####","#...#","#...#","#####"],books:["#####","#.#.#","#.#.#","#.#.#","#####"],chest:["#####","#...#","#####","#.#.#","#####"],craft:["#.#.#",".#.#.","#.#.#",".#.#.","#.#.#"],ant:["..#..",".#.#.","#...#","..#..","..#.."],lab:["..#..","..#..",".###.","#.#.#","#####"],forge:["#####",".###.","..#..","..#..",".###."],ctrl:["#####","#...#","#.#.#","#...#","#####"]};
+const ico=k=>'<svg viewBox="0 0 5 5" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">'+IC[k].map((r,y)=>[...r].map((v,x)=>v=="#"?`<rect x="${x}" y="${y}" width="1" height="1"/>`:"").join("")).join("")+"</svg>";
+/* Sound: all procedural WebAudio, no files. */
+let ac,master,muted=false;
+const sfx=(k)=>{if(!ac||muted)return;const n=ac.currentTime,t=(f,d,ty,v,at)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n+at);g.gain.exponentialRampToValueAtTime(.0001,n+at+d);o.connect(g).connect(master);o.start(n+at);o.stop(n+at+d)};
+ if(k=="tick")t(900,.04,"square",.02,0);if(k=="pop")t(440,.09,"square",.04,0),t(660,.09,"square",.04,.06);if(k=="bad")t(110,.12,"sawtooth",.04,0);if(k=="thud")t(70,.15,"triangle",.1,0);
+ if(k=="arp")[523,659,784,1047].forEach((f,i)=>t(f,.12,"square",.035,i*.07));if(k=="chime")t(1319,.4,"sine",.04,0)};
+/* Lofi engine: 72 bpm, swung 8ths, Dm9 G13 Cmaj9 Am9, soft keys, boom-bap drums, vinyl crackle. Scheduled ahead on the audio clock. */
+const lofi=()=>{const bus=ac.createGain(),lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;bus.gain.value=.9;bus.connect(lp).connect(master);
+ const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const vb=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),vd=vb.getChannelData(0);for(let i=0;i<vd.length;i++)vd[i]=(Math.random()*2-1)*.04+(Math.random()<.0006?(Math.random()-.5)*1.2:0);
+ const vs=ac.createBufferSource(),vh=ac.createBiquadFilter(),vg=ac.createGain();vs.buffer=vb;vs.loop=true;vh.type="highpass";vh.frequency.value=900;vg.gain.value=.12;vs.connect(vh).connect(vg).connect(bus);vs.start();
+ const mf=m=>440*2**((m-69)/12),env=(g,t,v,d,a)=>{g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+ const key=(m,t,d,v)=>{const g=ac.createGain(),f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=1400;env(g,t,v,d,.02);g.connect(f).connect(bus);["sine","triangle"].forEach(ty=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=mf(m);o.detune.value=(Math.random()-.5)*16;o.connect(g);o.start(t);o.stop(t+d+.1)})};
+ const hit=(t,d,ft,fq,v)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type=ft;f.frequency.value=fq;env(g,t,v,d,.003);s.connect(f).connect(g).connect(bus);s.start(t);s.stop(t+d+.05)};
+ const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);env(g,t,.5,.28,.003);o.connect(g).connect(bus);o.start(t);o.stop(t+.35)};
+ const P=[{b:38,c:[50,57,60,64,65]},{b:43,c:[53,59,62,64]},{b:36,c:[52,59,62,67]},{b:45,c:[55,59,60,64]}],M=[72,74,76,79,81];
+ const play=(s,t)=>{const p=P[s>>3],i=s&7,tt=t+(i&1?.075:0);
+  if(i==0)p.c.forEach(m=>key(m,tt,2.4,.028));if(i==5)p.c.slice(1).forEach(m=>key(m,tt,.7,.018));
+  if(i==0||i==5){key(p.b,tt,i?.8:1.6,.08);kick(tt)}if(i==2||i==6)hit(tt,.16,"bandpass",1700,.16);
+  hit(tt,.04,"highpass",7500,i%2?.035:.06);if([1,3,4,7].includes(i)&&Math.random()<.3)key(M[Math.random()*5|0],tt,1.1,.03)};
+ let step=0,nt=ac.currentTime+.2;
+ setInterval(()=>{if(muted){nt=Math.max(nt,ac.currentTime+.1);return}while(nt<ac.currentTime+1.2){play(step,nt);nt+=60/72/2;step=(step+1)%32}},250)};
+const initAudio=()=>{try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=muted?0:.6;master.connect(ac.destination);
+ lofi()}catch(e){}};
+const {createApp,ref,computed,onMounted}=Vue;
+createApp({setup(){
+ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const gate=ref(true),muteRef=ref(false),active=ref("top"),xp=ref(0),toasts=ref([]),typed=ref(""),openFile=ref(-1),trace=ref(""),got=new Set();
+ try{muted=localStorage.getItem("mr-mute")==="1";muteRef.value=muted}catch(e){}
+ const theme=ref("dark");let readColors=()=>{},redraw=()=>{};
+ try{theme.value=localStorage.getItem("mr-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}
+ document.documentElement.dataset.theme=theme.value;
+ const toggleTheme=()=>{theme.value=theme.value==="light"?"dark":"light";document.documentElement.dataset.theme=theme.value;try{localStorage.setItem("mr-theme",theme.value)}catch(e){}readColors();redraw();sfx("chime");document.body.classList.remove("flash");void document.body.offsetWidth;document.body.classList.add("flash")};
+ const secs=[{id:"top",n:"Core",i:"core"},{id:"about",n:"Profile",i:"about"},{id:"files",n:"Files",i:"files"},{id:"post",n:"Trading post",i:"chest"},{id:"stack",n:"Stack",i:"craft"},{id:"contact",n:"Contact",i:"ant"}];
+ const stats=[["Shipping",5],["Math obsession",5],["Learning in public",5],["Patience with bugs",3]];
+ 
+ const files=[{n:"Ganitagya",c:"Founder and only core engineer",i:"tree",s:"A deployed full-stack product that teaches students mathematics. It adapts to each learner and tracks which concepts depend on which, so nobody is asked to climb a step they can’t reach yet. I founded it and I build all of it.",t:["Full-stack","Adaptive learning","Knowledge tracing"]},{n:"Lab",c:"Research bay",i:"lab",s:"A repository of experiments across deep learning and machine learning, from image processing to language models, with the learning documented along the way.",t:["Deep learning","ML","Image","NLP"]},
+  {n:"Yantragya",c:"The forge",i:"forge",s:"A tool that aims to simplify the machine learning workflow. An earlier version had basic ML algorithms written from scratch plus a foundational framework.",t:["Python","ML from scratch","Framework"]},
+  {n:"Niyukt",c:"Mission control for careers",i:"ctrl",s:"A full-stack app that manages student placements for colleges. It has user interfaces, an admin control panel and the whole placement-cell workflow, including company hiring drives.",t:["Full-stack","Admin panel","Workflows"]}];
+ const stack=[{n:"Python",u:["Lab","Yantragya"]},{n:"Machine learning",u:["Lab","Yantragya"]},{n:"Deep learning",u:["Lab"]},{n:"NLP",u:["Lab"]},{n:"Image processing",u:["Lab"]},{n:"Full-stack",u:["Ganitagya","Niyukt"]},{n:"Adaptive learning",u:["Ganitagya"]},{n:"Knowledge tracing",u:["Ganitagya"]},{n:"Vue",u:["This portfolio"]}];
+ 
+ const cur=computed(()=>stack.find(s=>s.n===trace.value)),lit=f=>!!cur.value&&cur.value.u.includes(f.n);
+ const mail="mailto:"+c.email+"?subject="+encodeURIComponent("Hello from your portfolio");
+ const toast=(id,text)=>{if(got.has(id))return;got.add(id);const t={id,text};toasts.value.push(t);sfx("arp");setTimeout(()=>{toasts.value=toasts.value.filter(x=>x.id!==id)},4200)};
+ const typeIt=()=>{const s="Curious by nature. Relentless by design";if(rm){typed.value=s;return}let i=0;const h=setInterval(()=>{typed.value=s.slice(0,++i);sfx("tick");if(i>=s.length)clearInterval(h)},45)};
+ const enter=()=>{if(!gate.value)return;gate.value=false;initAudio();sfx("chime");toast("spawn","Spawned in");typeIt()};
+ const toggleMute=()=>{muted=!muted;muteRef.value=muted;if(master)master.gain.setTargetAtTime(muted?0:.6,ac.currentTime,.05);try{localStorage.setItem("mr-mute",muted?"1":"0")}catch(e){}};
+ let lock=0;const nav=id=>{sfx("pop");active.value=id;lock=Date.now()+1000;document.getElementById(id).scrollIntoView({behavior:rm?"auto":"smooth"})};
+ 
+ 
+ const traceIt=s=>{trace.value=trace.value===s.n?"":s.n;sfx("pop");if(trace.value)toast("trace","Stack traced")};
+ const send=()=>toast("send","Transmission sent");
+ onMounted(()=>{
+  addEventListener("keydown",enter);
+  const ss=[...document.querySelectorAll("[data-s]")];const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;xp.value=m>0?Math.min(1,scrollY/m):0;if(xp.value>.98)toast("end","Scrolled to the end");if(Date.now()>lock){const a=ss.filter(s=>s.getBoundingClientRect().top<=innerHeight*.3).pop();active.value=a?a.id:"top"}};let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;upd()})},{passive:true});upd();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{rootMargin:"0px 0px -10% 0px"});
+  document.querySelectorAll("[data-s]").forEach(s=>io.observe(s));
+  /* hero: low-res canvas scaled up with nearest-neighbour keeps every pixel crisp */
+  const cv=document.getElementById("planet"),x=cv.getContext("2d"),W=128,C=64,R=34,pc=document.createElement("canvas");pc.width=pc.height=W;const px=pc.getContext("2d"),im=px.createImageData(W,W);
+  const star="#e8ecff",cy="#5ef2ff",gr="#7dff9b";
+  const stars=Array.from({length:60},(_,i)=>({x:Math.random()*W,y:Math.random()*W,l:1+i%3}));
+  const ev=document.getElementById("ecg"),ex=ev.getContext("2d");let mx=-999,my=-999;addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY},{passive:true});
+  const ecg=p=>p<.1?.15*Math.sin(p/.1*Math.PI):p>=.2&&p<.24?-.15:p>=.24&&p<.3?1-Math.abs(p-.27)/.03:p>=.3&&p<.33?-.3:p>.5&&p<.62?.25*Math.sin((p-.5)/.12*Math.PI):0;
+  const draw=t=>{
+   const beat=Math.exp(-(t%1.2)*7);x.clearRect(0,0,W,W);x.fillStyle=star;
+   stars.forEach(s=>{x.globalAlpha=.3+.2*s.l;x.fillRect((s.x+t*s.l*.6)%W|0,((s.y-scrollY*.02*s.l)%W+W)%W|0,1,1)});x.globalAlpha=1;
+   const d=im.data;d.fill(0);
+   for(let y=-R;y<=R;y++)for(let X=-R;X<=R;X++){const r2=X*X+y*y;if(r2>R*R)continue;const z=Math.sqrt(R*R-r2),lon=Math.atan2(X,z)+t*.25,lat=Math.asin(y/R),h=Math.sin(lon*2.3+1)*Math.cos(lat*3)+Math.sin(lon*5+lat*2)*.5;
+    const k=Math.abs(lat)>1.1?[235,245,255]:h>.9?[140,115,80]:h>.15?[60,150,90]:[30,80,170],l=(-X*.45-y*.35+z*.8)/R,s=l>.55?1:l>.2?.78:l>-.1?.55:.35,i=((C+y)*W+C+X)*4;d[i]=k[0]*s;d[i+1]=k[1]*s;d[i+2]=k[2]*s;d[i+3]=255}
+   px.putImageData(im,0,0);x.drawImage(pc,0,0);
+   x.fillStyle=cy;for(let i=0;i<12;i++){const a=i/12*6.283+t*.4,rx=Math.cos(a)*52,ry=Math.sin(a)*16,X=C+rx*.94+ry*.34,Y=C-rx*.34+ry*.94;if(Math.sin(a)<0&&Math.hypot(X-C,Y-C)<R+2)continue;x.globalAlpha=.45+.55*beat;x.fillRect(X-2|0,Y-2|0,4,4)}
+   x.globalAlpha=.6+.4*beat;x.fillRect(C-3,C-3,6,6);x.globalAlpha=1;x.fillStyle="#0b0d14";x.fillRect(C-1,C-1,2,2);
+   const b=ev.getBoundingClientRect(),dist=Math.hypot(mx-(b.left+b.width/2),my-(b.top+b.height/2)),amp=.45+.55*Math.max(0,1-dist/450);
+   ex.clearRect(0,0,160,24);ex.fillStyle=gr;let py=12;for(let i=0;i<160;i++){const y=Math.round(12-ecg((i+t*40)%80/80)*amp*10);ex.fillRect(i,Math.min(y,py),1,Math.abs(y-py)+1);py=y}};
+  let vis=true,last=0;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);draw(0);redraw=()=>{if(rm)draw(0)};
+  if(!rm){const f=ts=>{requestAnimationFrame(f);if(!vis||document.hidden||ts-last<33)return;last=ts;draw(ts/1000)};requestAnimationFrame(f)}
+ });
+ return{c,gate,muted:muteRef,theme,active,xp,toasts,typed,openFile,trace,cur,secs,stats,files,stack,mail,enter,toggleMute,toggleTheme,nav,traceIt,lit,send,sfx,ico}
+}}).mount("#app");
+</script>
+</body>
+</html>
